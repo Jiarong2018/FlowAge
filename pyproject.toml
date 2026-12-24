@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowage"
+version = "0.1.0"
+description = "Longitudinal phenotypic change and subsequent all-cause mortality"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[project.scripts]
+flowage = "flowage.cli:main"
+
+[tool.setuptools]
+packages = ["flowage"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
